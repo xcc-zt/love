@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>我的爱好</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- Navbar -->
+    <nav class="navbar">
+      <div class="nav-left">
+        <div class="icon-box heart-icon">♥</div>
+      </div>
+      <div class="nav-center">
+        <a href="index.html" class="nav-item">个人简介</a>
+        <a href="hobby.html" class="nav-item active">我的爱好</a>
+        <a href="meet.html" class="nav-item">遇见</a>
+        <a href="#" class="nav-item">友情链接</a>
+        <a href="#" class="nav-item">待定</a>
+      </div>
+      <div class="nav-right">
+        <div class="icon-box user-icon">U</div>
+      </div>
+    </nav>
+
+    <main class="container">
+      <!-- Hero Section -->
+      <section class="hero">
+        <div class="hero-content">
+          <p class="hero-subtitle">我们已相爱</p>
+          <h1 class="hero-title timer-text" id="timer">
+            这是我们一起走过的...
+          </h1>
+          <div class="heart-pulse">♥</div>
+          <p class="hero-date" id="start-date-text">从 2017年01月30日 开始 ✎</p>
+
+          <script>
+            function updateTimer() {
+              const startDate = new Date('2017-01-31T00:00:00');
+              const now = new Date();
+
+              let years = now.getFullYear() - startDate.getFullYear();
+              let months = now.getMonth() - startDate.getMonth();
+              let days = now.getDate() - startDate.getDate();
+              let hours = now.getHours() - startDate.getHours();
+              let minutes = now.getMinutes() - startDate.getMinutes();
+              let seconds = now.getSeconds() - startDate.getSeconds();
+
+              if (seconds < 0) {
+                seconds += 60;
+                minutes--;
+              }
+              if (minutes < 0) {
+                minutes += 60;
+                hours--;
+              }
+              if (hours < 0) {
+                hours += 24;
+                days--;
+              }
+              if (days < 0) {
+                const prevMonth = new Date(
+                  now.getFullYear(),
+                  now.getMonth(),
+                  0,
+                );
+                days += prevMonth.getDate();
+                months--;
+              }
+              if (months < 0) {
+                months += 12;
+                years--;
+              }
+
+              document.getElementById('timer').innerText =
+                `这是我们一起走过的第${years}年${months}月${days}日${hours}时${minutes}分${seconds}秒`;
+            }
+            setInterval(updateTimer, 1000);
+            updateTimer();
+          </script>
+        </div>
+        <div class="avatars-container">
+          <div class="avatar left-avatar">
+            <img
+              src="https://images.unsplash.com/photo-1543852786-1cf6624b9987?auto=format&fit=crop&w=200&q=80"
+              alt="Avatar 1"
+            />
+          </div>
+          <div class="heartbeat-line">
+            <svg viewBox="0 0 500 50" preserveAspectRatio="none">
+              <path
+                d="M0,25 L150,25 L175,5 L200,45 L225,25 L350,25"
+                fill="none"
+                stroke="#F69E67"
+                stroke-width="3"
+              />
+              <path
+                d="M500,25 L350,25"
+                fill="none"
+                stroke="#F69E67"
+                stroke-width="3"
+                stroke-dasharray="5,5"
+              />
+            </svg>
+          </div>
+          <div class="avatar right-avatar">
+            <img
+              src="https://images.unsplash.com/photo-1517849845537-4d257902454a?auto=format&fit=crop&w=200&q=80"
+              alt="Avatar 2"
+            />
+          </div>
+        </div>
+      </section>
+
+      <!-- Carousel Section -->
+      <section class="carousel-section">
+        <div class="carousel-container" id="hobbyCarousel">
+          <div class="carousel-track" id="carouselTrack">
+            <img src="images/b1.jpg" alt="Slide 1" />
+            <img src="images/b2.jpg" alt="Slide 2" />
+            <img src="images/b3.jpg" alt="Slide 3" />
+            <img src="images/b4.jpg" alt="Slide 4" />
+          </div>
+          <button class="carousel-btn prev" onclick="moveCarousel(-1)">
+            ‹
+          </button>
+          <button class="carousel-btn next" onclick="moveCarousel(1)">›</button>
+          <div class="carousel-dots">
+            <span class="dot active" onclick="setCarousel(0)"></span>
+            <span class="dot" onclick="setCarousel(1)"></span>
+            <span class="dot" onclick="setCarousel(2)"></span>
+            <span class="dot" onclick="setCarousel(3)"></span>
+          </div>
+        </div>
+      </section>
+
+      <script>
+        let currentSlide = 0;
+        const track = document.getElementById('carouselTrack');
+        const dots = document.querySelectorAll('.dot');
+        function moveCarousel(direction) {
+          currentSlide += direction;
+          if (currentSlide < 0) currentSlide = 3;
+          if (currentSlide > 3) currentSlide = 0;
+          updateCarousel();
+        }
+        function setCarousel(index) {
+          currentSlide = index;
+          updateCarousel();
+        }
+        function updateCarousel() {
+          track.style.transform = `translateX(-${currentSlide * 100}%)`;
+          dots.forEach((dot, index) => {
+            dot.classList.toggle('active', index === currentSlide);
+          });
+        }
+        setInterval(() => moveCarousel(1), 5000);
+      </script>
+    </main>
+
+    <!-- Photo Wall Section (Scrapbook) -->
+    <section class="photo-wall">
+      <div class="scrapbook-container">
+        <!-- Folders Background Layers -->
+        <div class="folder-bg folder-bg-4"></div>
+        <div class="folder-bg folder-bg-3"></div>
+        <div class="folder-bg folder-bg-2"></div>
+        <div class="folder-bg folder-bg-1"></div>
+
+        <!-- Top Corner Texts -->
+        <div class="sb-text-typed" style="top: 20px; left: 30px">
+          FILED UNDER: US<br />05/20/2026<br />LOCATION: SHANGHAI
+        </div>
+        <div
+          class="sb-text-handwriting"
+          style="top: 20px; right: 30px; text-align: right"
+        >
+          我把一些很小很小,但只要想起来就会发光的<br />瞬间,夹进了四个文件夹里。
+        </div>
+
+        <!-- Scrapbook Items -->
+
+        <!-- Item 1: Top Left Polaroid -->
+        <div
+          class="sb-item"
+          style="top: 15%; left: 8%; transform: rotate(-8deg)"
+        >
+          <div class="sb-polaroid">
+            <img
+              src="images/x2.jpg"
+              alt="Pic"
+              style="width: 160px; height: 180px"
+            />
+          </div>
+          <div class="sb-clip" style="top: -15px; left: 50%"></div>
+          <div class="sb-caption" style="margin-top: 10px; margin-left: 20px">
+            01 默契<br /><span style="font-size: 14px; color: #666"
+              >一整间超市都是藏宝图</span
+            >
+          </div>
+        </div>
+
+        <!-- Item 2: Black Film Polaroid -->
+        <div
+          class="sb-item"
+          style="top: 40%; left: 22%; transform: rotate(8deg)"
+        >
+          <div class="sb-polaroid black-frame">
+            <img
+              src="images/x3.jpg"
+              alt="Pic"
+              style="width: 160px; height: 180px"
+            />
+          </div>
+          <div
+            class="sb-tape plaid-tape"
+            style="top: -10px; left: -20px; transform: rotate(-15deg)"
+          ></div>
+        </div>
+
+        <!-- Item 3: Blue note -->
+        <div
+          class="sb-item"
+          style="top: 65%; left: 5%; transform: rotate(-3deg)"
+        >
+          <div class="sb-note blue-note">
+            <div class="sb-face">:)</div>
+            03 安心<br />晚安被说得很慢
+          </div>
+          <div
+            class="sb-tape clear-tape"
+            style="
+              top: -10px;
+              left: 50%;
+              transform: rotate(5deg) translateX(-50%);
+            "
+          ></div>
+        </div>
+
+        <!-- Item 4: Sugar packet -->
+        <div
+          class="sb-item"
+          style="top: 30%; left: 45%; transform: rotate(15deg)"
+        >
+          <div class="sb-sticker">
+            <img
+              src="images/x1.jpg"
+              style="
+                border-radius: 5px;
+                border: 2px solid #ccc;
+                width: 100px;
+                height: 80px;
+              "
+              alt="Sugar"
+            />
+            <div
+              style="
+                font-weight: bold;
+                color: blue;
+                position: absolute;
+                top: 15px;
+                left: 10px;
+                font-size: 20px;
+                transform: rotate(-10deg);
+              "
+            >
+              Sugar
+            </div>
+          </div>
+        </div>
+
+        <!-- Item 5: Center Film Strip -->
+        <div
+          class="sb-item"
+          style="top: 50%; left: 45%; transform: rotate(-5deg)"
+        >
+          <div class="sb-filmstrip">
+            <img
+              src="images/x4.jpg"
+              alt="F1"
+              style="width: 160px; height: 180px"
+            />
+            ÷
+            <!-- <img
+              src="images/x6.jpg"
+              alt="F3"
+              style="width: 160px; height: 180px"
+            /> -->
+          </div>
+          <div
+            class="sb-clip"
+            style="top: -15px; right: -5px; transform: rotate(45deg)"
+          ></div>
+        </div>
+
+        <!-- Item 6: Top Right Polaroid -->
+        <div
+          class="sb-item"
+          style="top: 50%; right: 18%; transform: rotate(12deg)"
+        >
+          <div class="sb-polaroid">
+            <img
+              src="images/x6.jpg"
+              alt="Pic"
+              style="width: 160px; height: 180px"
+            />
+          </div>
+          <div class="sb-clip" style="top: -15px; left: 30%"></div>
+          <div class="sb-caption" style="text-align: center; margin-top: 5px">
+            02 陪伴<br /><span style="font-size: 14px; color: #666"
+              >一半耳机分给你</span
+            >
+          </div>
+        </div>
+
+        <!-- Item 7: Right Film Strip -->
+        <div
+          class="sb-item"
+          style="top: 15%; right: 5%; transform: rotate(15deg)"
+        >
+          <div class="sb-filmstrip">
+            <img
+              src="images/x3.jpg"
+              alt="F1"
+              style="width: 160px; height: 180px"
+            />
+            <!-- <img
+              src="images/x2.jpg"
+              alt="F2"
+              style="width: 160px; height: 180px"
+            /> -->
+          </div>
+        </div>
+
+        <!-- Item 8: Bottom Right Kitchen -->
+        <div
+          class="sb-item"
+          style="bottom: 5%; right: 8%; transform: rotate(-5deg)"
+        >
+          <div class="sb-polaroid">
+            <img
+              src="images/x5.jpg"
+              alt="Pic"
+              style="width: 160px; height: 180px"
+            />
+          </div>
+          <div class="sb-caption" style="text-align: center; margin-top: 5px">
+            kitchen
+          </div>
+        </div>
+
+        <!-- Item 9: Bottom text and ticket -->
+        <div
+          class="sb-item"
+          style="bottom: 8%; right: 28%; transform: rotate(3deg)"
+        >
+          <div class="sb-ticket">
+            <h3>Thank You!</h3>
+          </div>
+          <div class="sb-caption" style="text-align: center; margin-top: 15px">
+            04 以后<br /><span style="font-size: 14px; color: #666"
+              >把日子放进长期文件</span
+            >
+          </div>
+        </div>
+      </div>
+    </section>
+  </body>
+</html>

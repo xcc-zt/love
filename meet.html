@@ -1,0 +1,498 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>遇见</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- Navbar -->
+    <nav class="navbar">
+      <div class="nav-left">
+        <div class="icon-box heart-icon">♥</div>
+      </div>
+      <div class="nav-center">
+        <a href="index.html" class="nav-item">个人简介</a>
+        <a href="hobby.html" class="nav-item">我的爱好</a>
+        <a href="meet.html" class="nav-item active">遇见</a>
+        <a href="#" class="nav-item">友情链接</a>
+        <a href="#" class="nav-item">待定</a>
+      </div>
+      <div class="nav-right">
+        <div class="icon-box user-icon">U</div>
+      </div>
+    </nav>
+
+    <main class="container">
+      <!-- Hero Section -->
+      <section class="hero">
+        <div class="hero-content">
+          <p class="hero-subtitle">我们已相爱</p>
+          <h1 class="hero-title timer-text" id="timer">
+            这是我们一起走过的...
+          </h1>
+          <div class="heart-pulse">♥</div>
+          <p class="hero-date" id="start-date-text">从 2017年01月30日 开始 ✎</p>
+
+          <script>
+            function updateTimer() {
+              const startDate = new Date('2017-01-31T00:00:00');
+              const now = new Date();
+
+              let years = now.getFullYear() - startDate.getFullYear();
+              let months = now.getMonth() - startDate.getMonth();
+              let days = now.getDate() - startDate.getDate();
+              let hours = now.getHours() - startDate.getHours();
+              let minutes = now.getMinutes() - startDate.getMinutes();
+              let seconds = now.getSeconds() - startDate.getSeconds();
+
+              if (seconds < 0) {
+                seconds += 60;
+                minutes--;
+              }
+              if (minutes < 0) {
+                minutes += 60;
+                hours--;
+              }
+              if (hours < 0) {
+                hours += 24;
+                days--;
+              }
+              if (days < 0) {
+                const prevMonth = new Date(
+                  now.getFullYear(),
+                  now.getMonth(),
+                  0,
+                );
+                days += prevMonth.getDate();
+                months--;
+              }
+              if (months < 0) {
+                months += 12;
+                years--;
+              }
+
+              document.getElementById('timer').innerText =
+                `这是我们一起走过的第${years}年${months}月${days}日${hours}时${minutes}分${seconds}秒`;
+            }
+            setInterval(updateTimer, 1000);
+            updateTimer();
+          </script>
+        </div>
+        <div class="avatars-container">
+          <div class="avatar left-avatar">
+            <img
+              src="https://images.unsplash.com/photo-1543852786-1cf6624b9987?auto=format&fit=crop&w=200&q=80"
+              alt="Avatar 1"
+            />
+          </div>
+          <div class="heartbeat-line">
+            <svg viewBox="0 0 500 50" preserveAspectRatio="none">
+              <path
+                d="M0,25 L150,25 L175,5 L200,45 L225,25 L350,25"
+                fill="none"
+                stroke="#F69E67"
+                stroke-width="3"
+              />
+              <path
+                d="M500,25 L350,25"
+                fill="none"
+                stroke="#F69E67"
+                stroke-width="3"
+                stroke-dasharray="5,5"
+              />
+            </svg>
+          </div>
+          <div class="avatar right-avatar">
+            <img
+              src="https://images.unsplash.com/photo-1517849845537-4d257902454a?auto=format&fit=crop&w=200&q=80"
+              alt="Avatar 2"
+            />
+          </div>
+        </div>
+      </section>
+
+      <!-- Encounter Collage Section -->
+      <section class="encounter-section">
+        <!-- Background decorative text -->
+        <div class="encounter-title">山海替你保存一封信</div>
+        <div class="encounter-subtitle" style="top: 150px; left: 25%">
+          dear you.
+        </div>
+        <div
+          class="encounter-subtitle"
+          style="top: 200px; left: 55%; font-size: 14px; opacity: 0.6"
+        >
+          every shore<br />remembers
+        </div>
+        <div
+          class="encounter-subtitle"
+          style="bottom: 30%; left: 45%; font-size: 14px; opacity: 0.6"
+        >
+          moonlight returns<br />without asking why.
+        </div>
+        <div
+          class="encounter-subtitle"
+          style="bottom: 35%; right: 15%; font-size: 14px; opacity: 0.6"
+        >
+          the sea keeps<br />what paper cannot hold.
+        </div>
+
+        <!-- Central Images -->
+        <img
+          src="https://images.unsplash.com/photo-1493246507139-91e8fad9978e?auto=format&fit=crop&w=200&h=300&q=80"
+          class="encounter-center-img"
+          alt="Center"
+        />
+        <div class="red-envelope">
+          <div class="red-envelope-inner">
+            <div class="red-text">平安批</div>
+          </div>
+          <div
+            style="
+              position: absolute;
+              bottom: 10px;
+              left: -30px;
+              writing-mode: vertical-rl;
+              color: #111;
+              font-weight: bold;
+            "
+          >
+            淑文亲启
+          </div>
+        </div>
+
+        <img
+          src="https://images.unsplash.com/photo-1471922694854-ff1b63b20054?auto=format&fit=crop&w=200&h=300&q=80"
+          class="dried-flower"
+          alt="Flower"
+        />
+
+        <!-- Scraps -->
+        <div
+          class="scrap white"
+          style="top: 25%; left: 15%; transform: rotate(-3deg)"
+        >
+          给阿嬷的情书
+        </div>
+        <div
+          class="scrap blue"
+          style="
+            top: 23%;
+            left: 30%;
+            transform: rotate(2deg);
+            font-size: 20px;
+            padding: 12px 25px;
+          "
+        >
+          是真的
+        </div>
+        <div
+          class="scrap kraft"
+          style="top: 26%; left: 48%; transform: rotate(-5deg)"
+        >
+          眼泪
+        </div>
+        <div
+          class="scrap white"
+          style="top: 23%; left: 65%; transform: rotate(3deg); font-size: 20px"
+        >
+          故乡
+        </div>
+        <div
+          class="scrap blue"
+          style="
+            top: 35%;
+            right: 18%;
+            transform: rotate(-2deg);
+            font-size: 20px;
+          "
+        >
+          悄悄
+        </div>
+        <div
+          class="scrap black"
+          style="top: 40%; right: 8%; transform: rotate(5deg)"
+        >
+          收下
+        </div>
+
+        <div
+          class="scrap white"
+          style="top: 35%; left: 30%; transform: rotate(-1deg); font-size: 18px"
+        >
+          没说出口
+        </div>
+        <div
+          class="scrap kraft"
+          style="top: 38%; left: 45%; transform: rotate(4deg)"
+        >
+          的
+        </div>
+        <div
+          class="scrap white"
+          style="top: 38%; left: 55%; transform: rotate(-3deg); font-size: 18px"
+        >
+          回信
+        </div>
+
+        <div
+          class="scrap kraft"
+          style="top: 55%; left: 12%; transform: rotate(2deg); font-size: 18px"
+        >
+          心中念你
+        </div>
+        <div
+          class="scrap pink"
+          style="
+            top: 48%;
+            left: 26%;
+            transform: rotate(-4deg);
+            font-size: 22px;
+            padding: 15px;
+          "
+        >
+          偏偏
+        </div>
+        <div
+          class="scrap white"
+          style="top: 52%; left: 48%; transform: rotate(1deg)"
+        >
+          海水发亮
+        </div>
+
+        <div
+          class="scrap white"
+          style="top: 68%; left: 14%; transform: rotate(-5deg)"
+        >
+          小狗路过
+        </div>
+        <div
+          class="scrap blue"
+          style="
+            top: 65%;
+            left: 28%;
+            transform: rotate(-2deg);
+            font-size: 22px;
+            padding: 10px 30px;
+          "
+        >
+          夜班车
+        </div>
+
+        <div
+          class="scrap white"
+          style="top: 76%; left: 25%; transform: rotate(3deg); font-size: 20px"
+        >
+          现代
+        </div>
+        <div
+          class="scrap white"
+          style="top: 74%; left: 35%; transform: rotate(-4deg); font-size: 20px"
+        >
+          人们
+        </div>
+
+        <div
+          class="scrap white"
+          style="
+            top: 68%;
+            left: 60%;
+            transform: rotate(2deg);
+            opacity: 0.8;
+            font-size: 12px;
+          "
+        >
+          远方的人
+        </div>
+        <div
+          class="scrap kraft"
+          style="top: 66%; right: 28%; transform: rotate(-3deg)"
+        >
+          替
+        </div>
+        <div
+          class="scrap blue"
+          style="
+            top: 67%;
+            right: 15%;
+            transform: rotate(-5deg);
+            font-size: 18px;
+            padding: 10px 25px;
+          "
+        >
+          港口发呆
+        </div>
+
+        <div
+          class="scrap black"
+          style="top: 80%; left: 48%; transform: rotate(2deg)"
+        >
+          仍然相信
+        </div>
+        <div
+          class="scrap white"
+          style="top: 78%; left: 65%; transform: rotate(-2deg)"
+        >
+          柔软
+        </div>
+        <div
+          class="scrap gold"
+          style="top: 84%; right: 22%; transform: rotate(4deg); font-size: 20px"
+        >
+          浪潮
+        </div>
+      </section>
+
+      <!-- Heart Photo Wall Section -->
+      <section class="heart-wall-section">
+        <h2
+          class="section-title"
+          style="justify-content: center; margin: 40px 0; font-size: 28px"
+        >
+          💖 爱心照片墙
+        </h2>
+        <div class="heart-grid">
+          <!-- Row 1: . X X . X X . -->
+          <div class="empty"></div>
+          <div class="heart-photo">
+            <img src="./images/x5.jpg" alt="pic" />
+          </div>
+          <div class="heart-photo">
+            <img src="./images/x5.jpg" alt="pic" />
+          </div>
+          <div class="empty"></div>
+          <div class="heart-photo">
+            <img src="./images/x5.jpg" alt="pic" />
+          </div>
+          <div class="heart-photo">
+            <img src="./images/x5.jpg" alt="pic" />
+          </div>
+          <div class="empty"></div>
+
+          <!-- Row 2: X X X X X X X -->
+          <div class="heart-photo">
+            <img src="./images/x5.jpg" alt="pic" />
+          </div>
+          <div class="heart-photo">
+            <img src="./images/x5.jpg" alt="pic" />
+          </div>
+          <div class="heart-photo">
+            <img src="./images/x5.jpg" alt="pic" />
+          </div>
+          <div class="heart-photo">
+            <img src="./images/x5.jpg" alt="pic" />
+          </div>
+          <div class="heart-photo">
+            <img src="./images/x5.jpg" alt="pic" />
+          </div>
+          <div class="heart-photo">
+            <img src="./images/x5.jpg" alt="pic" />
+          </div>
+          <div class="heart-photo">
+            <img src="./images/x5.jpg" alt="pic" />
+          </div>
+
+          <!-- Row 3: X X X X X X X -->
+          <div class="heart-photo">
+            <img src="./images/x5.jpg" alt="pic" />
+          </div>
+          <div class="heart-photo">
+            <img src="./images/x5.jpg" alt="pic" />
+          </div>
+          <div class="heart-photo">
+            <img src="./images/x5.jpg" alt="pic" />
+          </div>
+          <div class="heart-photo">
+            <img src="./images/x5.jpg" alt="pic" />
+          </div>
+          <div class="heart-photo">
+            <img src="./images/x5.jpg" alt="pic" />
+          </div>
+          <div class="heart-photo">
+            <img src="./images/x5.jpg" alt="pic" />
+          </div>
+          <div class="heart-photo">
+            <img src="./images/x5.jpg" alt="pic" />
+          </div>
+
+          <!-- Row 4: . X X X X X . -->
+          <div class="empty"></div>
+          <div class="heart-photo">
+            <img src="./images/x5.jpg" alt="pic" />
+          </div>
+          <div class="heart-photo">
+            <img src="./images/x5.jpg" alt="pic" />
+          </div>
+          <div class="heart-photo">
+            <img src="./images/x5.jpg" alt="pic" />
+          </div>
+          <div class="heart-photo">
+            <img src="./images/x5.jpg" alt="pic" />
+          </div>
+          <div class="heart-photo">
+            <img src="./images/x5.jpg" alt="pic" />
+          </div>
+          <div class="empty"></div>
+
+          <!-- Row 5: . . X X X . . -->
+          <div class="empty"></div>
+          <div class="empty"></div>
+          <div class="heart-photo">
+            <img src="./images/x5.jpg" alt="pic" />
+          </div>
+          <div class="heart-photo">
+            <img src="./images/x5.jpg" alt="pic" />
+          </div>
+          <div class="heart-photo">
+            <img src="./images/x5.jpg" alt="pic" />
+          </div>
+          <div class="empty"></div>
+          <div class="empty"></div>
+
+          <!-- Row 6: . . . X . . . -->
+          <div class="empty"></div>
+          <div class="empty"></div>
+          <div class="empty"></div>
+          <div class="heart-photo">
+            <img src="./images/x5.jpg" alt="pic" />
+          </div>
+          <div class="empty"></div>
+          <div class="empty"></div>
+          <div class="empty"></div>
+        </div>
+      </section>
+    </main>
+
+    <script>
+      document.addEventListener('DOMContentLoaded', () => {
+        // 改为监听具体的爱心网格区域，而不是整个 section（因为 section 包含了标题和 padding，容易提前触发）
+        const grid = document.querySelector('.heart-grid');
+        const photos = document.querySelectorAll('.heart-photo');
+
+        // 使用 IntersectionObserver 监听爱心墙是否进入视口
+        const observer = new IntersectionObserver(
+          (entries) => {
+            if (entries[0].isIntersecting) {
+              // 从左上角到左下角依次展示（按照 DOM 顺序）
+              photos.forEach((photo, index) => {
+                setTimeout(() => {
+                  photo.classList.add('show');
+                }, index * 80); // 每张间隔 80 毫秒
+              });
+
+              // 动画触发后停止监听，保持展示完成状态
+              observer.disconnect();
+            }
+          },
+          { threshold: 0.15 }, // 当照片区域露出了 15% 时才正式开始播放动画
+        );
+
+        if (grid) {
+          observer.observe(grid);
+        }
+      });
+    </script>
+  </body>
+</html>

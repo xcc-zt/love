@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>个人主页</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- Navbar -->
+    <nav class="navbar">
+      <div class="nav-left">
+        <div class="icon-box heart-icon">♥</div>
+      </div>
+      <div class="nav-center">
+        <a href="index.html" class="nav-item active">个人简介</a>
+        <a href="hobby.html" class="nav-item">我的爱好</a>
+        <a href="meet.html" class="nav-item">遇见</a>
+        <a href="#" class="nav-item">友情链接</a>
+        <a href="#" class="nav-item">待定</a>
+      </div>
+      <div class="nav-right">
+        <div class="icon-box user-icon">U</div>
+      </div>
+    </nav>
+
+    <main class="container">
+      <!-- Hero Section -->
+      <section class="hero">
+        <div class="hero-content">
+          <p class="hero-subtitle">我们已相爱</p>
+          <h1 class="hero-title timer-text" id="timer">
+            这是我们一起走过的...
+          </h1>
+          <div class="heart-pulse">♥</div>
+          <p class="hero-date" id="start-date-text">从 2017年01月30日 开始 ✎</p>
+
+          <script>
+            function updateTimer() {
+              // 这里的起始时间可以根据需要修改
+              const startDate = new Date('2017-01-31T00:00:00');
+              const now = new Date();
+
+              let years = now.getFullYear() - startDate.getFullYear();
+              let months = now.getMonth() - startDate.getMonth();
+              let days = now.getDate() - startDate.getDate();
+              let hours = now.getHours() - startDate.getHours();
+              let minutes = now.getMinutes() - startDate.getMinutes();
+              let seconds = now.getSeconds() - startDate.getSeconds();
+
+              if (seconds < 0) {
+                seconds += 60;
+                minutes--;
+              }
+              if (minutes < 0) {
+                minutes += 60;
+                hours--;
+              }
+              if (hours < 0) {
+                hours += 24;
+                days--;
+              }
+              if (days < 0) {
+                const prevMonth = new Date(
+                  now.getFullYear(),
+                  now.getMonth(),
+                  0,
+                );
+                days += prevMonth.getDate();
+                months--;
+              }
+              if (months < 0) {
+                months += 12;
+                years--;
+              }
+
+              document.getElementById('timer').innerText =
+                `这是我们一起走过的第${years}年${months}月${days}日${hours}时${minutes}分${seconds}秒`;
+            }
+            setInterval(updateTimer, 1000);
+            updateTimer();
+          </script>
+        </div>
+        <div class="avatars-container">
+          <div class="avatar left-avatar">
+            <img src="./images/x1.jpg" alt="Avatar 1" />
+          </div>
+          <div class="heartbeat-line">
+            <svg viewBox="0 0 500 50" preserveAspectRatio="none">
+              <path
+                d="M0,25 L150,25 L175,5 L200,45 L225,25 L350,25"
+                fill="none"
+                stroke="#F69E67"
+                stroke-width="3"
+              />
+              <path
+                d="M500,25 L350,25"
+                fill="none"
+                stroke="#F69E67"
+                stroke-width="3"
+                stroke-dasharray="5,5"
+              />
+            </svg>
+          </div>
+          <div class="avatar right-avatar">
+            <img src="./images/x1.jpg" alt="Avatar 1" />
+          </div>
+        </div>
+      </section>
+
+      <!-- Anniversary Section -->
+      <section class="anniversary">
+        <h2 class="section-title">📅 即将到来的纪念日</h2>
+        <div class="card anniversary-card">
+          <div class="card-icon-circle">🎁</div>
+          <div class="card-content">
+            <div class="card-title">一周年 🎉</div>
+            <div class="card-desc">还有 7 天</div>
+          </div>
+          <div class="card-progress">
+            <div class="progress-text">倒计时进度</div>
+            <div class="progress-bar-container">
+              <div class="progress-bar" style="width: 80%"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Quick Access Section -->
+      <section class="quick-access">
+        <h2 class="section-title">⭐ 快速入口</h2>
+        <div class="grid-4">
+          <div class="card access-card">
+            <img
+              style="
+                width: 120px;
+                height: 120px;
+                border-radius: 50%;
+                object-fit: cover;
+              "
+              src="./images/x2.jpg"
+              alt="Avatar 1"
+            />
+            <h3>日常记录</h3>
+            <p>记录美好瞬间</p>
+          </div>
+          <div class="card access-card">
+            <img
+              style="
+                width: 120px;
+                height: 120px;
+                border-radius: 50%;
+                object-fit: cover;
+              "
+              src="./images/x2.jpg"
+              alt="纪念日"
+              class="round-img"
+            />
+            <h3>纪念日</h3>
+            <p>重要的日子</p>
+          </div>
+          <div class="card access-card">
+            <img
+              style="
+                width: 120px;
+                height: 120px;
+                border-radius: 50%;
+                object-fit: cover;
+              "
+              src="./images/x2.jpg"
+              alt="心愿清单"
+              class="round-img"
+            />
+            <h3>心愿清单</h3>
+            <p>未来的计划</p>
+          </div>
+          <div class="card access-card">
+            <img
+              style="
+                width: 120px;
+                height: 120px;
+                border-radius: 50%;
+                object-fit: cover;
+              "
+              src="./images/x2.jpg"
+              alt="回忆库"
+              class="round-img"
+            />
+            <h3>回忆库</h3>
+            <p>珍藏的时光</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Gallery Section -->
+      <section class="gallery">
+        <div class="grid-2">
+          <div class="card gallery-card">
+            <img
+              style="width: 100%; height: 300px; object-fit: cover"
+              src="./images/x4.jpg"
+              alt="风景"
+            />
+            <p>"和你一起看过的风景，都是最美的画面"</p>
+          </div>
+          <div class="card gallery-card">
+            <img
+              style="width: 100%; height: 300px; object-fit: cover"
+              src="./images/x5.jpg"
+              alt="风景"
+            />
+            <p>"只要有你在身边，每一天都是好天气"</p>
+          </div>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
